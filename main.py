@@ -18,6 +18,9 @@ REVIEW = (
 
 
 def main() -> None:
+    # The gate allows at most 199 characters on a single line; fail
+    # loudly here rather than silently shipping an invalid review.
+    assert "\n" not in REVIEW and 1 <= len(REVIEW) <= 199, len(REVIEW)
     os.makedirs("/output", exist_ok=True)
     target = "/output/entry.txt"
     with open(target, "w", encoding="utf-8") as handle:
